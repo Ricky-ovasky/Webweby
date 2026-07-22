@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nightshift — Sign in</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --ink: #eae6df;
+    --bg-deep: #10131c;
+    --bg-panel: #171b28;
+    --line: #2a3040;
+    --amber: #e0a458;
+    --amber-dim: #8a6a3d;
+    --muted: #7d8496;
+    --error: #d9705a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg-deep);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(224,164,88,0.08), transparent),
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .scene {
+    width: 100%;
+    max-width: 380px;
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    justify-content: center;
+  }
+
+  .mark-glyph {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--amber), var(--amber-dim));
+    position: relative;
+    flex-shrink: 0;
+  }
+  .mark-glyph::after {
+    content: '';
+    position: absolute;
+    top: 4px; left: 9px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--bg-deep);
+  }
+
+  .mark-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 40px 32px 32px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 26px;
+    font-optical-sizing: auto;
+    margin: 0 0 6px;
+    text-align: center;
+  }
+
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin: 0 0 30px;
+  }
+
+  form { display: flex; flex-direction: column; gap: 18px; }
+
+  .field { display: flex; flex-direction: column; gap: 7px; }
+
+  label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .input-wrap { position: relative; }
+
+  input[type="email"], input[type="password"], input[type="text"] {
+    width: 100%;
+    background: #10131c;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.15s ease;
+  }
+
+  input::placeholder { color: #4d5266; }
+
+  input:focus {
+    outline: none;
+    border-color: var(--amber-dim);
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 1px;
+  }
+
+  .toggle-pw {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 6px 8px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .toggle-pw:hover { color: var(--ink); }
+  .toggle-pw:focus-visible { outline: 2px solid var(--amber); border-radius: 4px; }
+
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+
+  .check-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+  }
+
+  .check-wrap input { width: 15px; height: 15px; accent-color: var(--amber); }
+
+  a.link {
+    color: var(--amber);
+    text-decoration: none;
+  }
+  a.link:hover { text-decoration: underline; }
+  a.link:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 2px; }
+
+  button.submit {
+    margin-top: 6px;
+    background: var(--amber);
+    color: #1c1408;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  button.submit:hover { background: #eab46f; }
+  button.submit:active { transform: scale(0.99); }
+  button.submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  button.submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .error-msg {
+    font-size: 13px;
+    color: var(--error);
+    text-align: center;
+    min-height: 18px;
+    margin-top: -4px;
+  }
+
+  .foot {
+    text-align: center;
+    margin-top: 26px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="mark">
+    <div class="mark-glyph"></div>
+    <div class="mark-text">Nightshift</div>
+  </div>
+
+  <div class="panel">
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to pick up where you left off.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="toggle-pw" id="togglePw">Show</button>
+        </div>
+      </div>
+
+      <div class="row-between">
+        <label class="check-wrap">
+          <input type="checkbox" id="remember">
+          Remember me
+        </label>
+        <a href="#" class="link">Forgot password?</a>
+      </div>
+
+      <p class="error-msg" id="errorMsg"></p>
+
+      <a hreflang="222.html" <button type="submit" class="submit" id="submitBtn">Sign in</button> </a>
+    </form>
+
+    <p class="foot">New here? <a href="#" class="link">Create an account</a></p>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const togglePw = document.getElementById('togglePw');
+  const pwInput = document.getElementById('password');
+  const errorMsg = document.getElementById('errorMsg');
+  const submitBtn = document.getElementById('submitBtn');
+
+  togglePw.addEventListener('click', () => {
+    const isPw = pwInput.type === 'password';
+    pwInput.type = isPw ? 'text' : 'password';
+    togglePw.textContent = isPw ? 'Hide' : 'Show';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorMsg.textContent = '';
+
+    const email = document.getElementById('email').value.trim();
+    const password = pwInput.value;
+
+    if (!email || !password) {
+      errorMsg.textContent = 'Enter your email and password to continue.';
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorMsg.textContent = 'That email address doesn\'t look right.';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in…';
+
+    // Demo only — no backend is wired up yet.
+    setTimeout(() => {
+      submitBtn.textContent = 'Signed in ✓';
+    }, 900);
+  });
+</script>
+
+</body>
+</html>
